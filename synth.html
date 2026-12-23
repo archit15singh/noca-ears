@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCA Ears · Listening room</title>
+<style>
+*{box-sizing:border-box} body{background:#10161c;color:#edf4f7;font:16px system-ui;margin:0 auto;padding:5vw;max-width:1060px}
+header,article,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,small{font:13px monospace;letter-spacing:1.7px;color:#9aabb8}
+h1{font-size:clamp(34px,5vw,64px);font-weight:550;letter-spacing:-.05em;margin:30px 0 10px}
+p{color:#acbccb;margin:0 0 30px}section{background:#18212b;border:1px solid #304050;border-radius:20px;padding:22px;margin:14px 0}
+button{background:#283442;color:white;border:1px solid #475567;border-radius:9px;padding:12px 16px;font:600 14px system-ui;cursor:pointer}
+button:hover{background:#536477}button.live{background:#c4ff85;color:#111}canvas{width:100%;height:102px;display:block;margin:5px auto}
+strong{color:#c4ff85}nav button{flex:auto}output{font:14px monospace;display:block;margin:18px 0;color:#c4ff85}
+</style>
+<header><strong>NOCA / EARS</strong> WEB AUDIO &nbsp; · &nbsp; 48 kHz</header>
+<h1>Match the sound.</h1><p>Listen to the reference. Tune the second oscillator by ear.</p>
+<section><article><small>01 &nbsp; REFERENCE</small><button>Reference</button></article><canvas width="1600" height="200"></canvas></section>
+<section><article><small>02 &nbsp; YOUR PATCH</small><button>Sample</button></article><canvas width="1600" height="200"></canvas>
+<nav><button>Pitch down 5</button><button>Pitch down 1</button><button>Pitch up 1</button><button>Pitch up 5</button><button>Next wave</button><button>Softer</button><button>Louder</button></nav></section>
+<output>Ready · Each adjustment plays a new sample</output>
+<script>
+const waves=['sine','triangle','square','sawtooth'];
+const params=new URLSearchParams(location.search);
+const agent=params.has('run');
+let target=[67,3,-20], patch=[60,0,-24], speaker, count=0;
+const ready=agent?fetch('/task').then(r=>r.json()).then(x=>{target=x.target;patch=x.start;
+ if(!target){document.querySelector('button').disabled=true;document.querySelector('small').textContent='01  EXTERNAL WAV · read by Python'}}):Promise.resolve();
+async function render([midi,wave,db]) {
+ const ctx=new OfflineAudioContext(1,24000,48000), osc=ctx.createOscillator(), gain=ctx.createGain();
+ osc.type=waves[wave]; osc.frequency.value=440*Math.pow(2,(midi-69)/12);
+ gain.gain.value=Math.pow(10,db/20);
+ osc.connect(gain).connect(ctx.destination); osc.start();
+ return await ctx.startRendering();
+}
+function paint(index,x) {
+ const c=document.querySelectorAll('canvas')[index].getContext('2d');
+ c.clearRect(0,0,1600,200);
+ c.strokeStyle='#324252';c.lineWidth=1;
+ for(let y=25;y<200;y+=25){c.beginPath();c.moveTo(0,y);c.lineTo(1600,y);c.stroke()}
+ c.strokeStyle=index?'#c4ff85':'#8dd9ff';c.lineWidth=3;c.beginPath();
+ for(let i=0;i<1600;i++)c.lineTo(i,100-390*x[i+1000]);
+ c.stroke();
+}
+async function press(button) {
+ if(!agent && !speaker) speaker=new AudioContext();
+ await ready;
+ const action=button.textContent, reference=action==='Reference';
+ if(action.startsWith('Pitch')) patch[0]=Math.max(36,Math.min(84,patch[0]+(action.includes('up')?1:-1)*Number(action.slice(-1))));
+ if(action==='Next wave') patch[1]=(patch[1]+1)%4;
+ if(action==='Louder') patch[2]=Math.min(-14,patch[2]+2);
+ if(action==='Softer') patch[2]=Math.max(-40,patch[2]-2);
+ const audio=await render(reference?target:patch), x=audio.getChannelData(0);
+ paint(reference?0:1,x);
+ document.querySelectorAll('button').forEach(b=>b.classList.toggle('live',b===button));
+ document.querySelector('output').textContent='Take '+(++count)+' · '+action;
+ if(agent) await fetch('/pcm',{method:'POST',body:x});
+ else {const source=speaker.createBufferSource();source.buffer=audio;source.connect(speaker.destination);source.start()}
+}
+document.querySelectorAll('button').forEach(button=>button.onclick=()=>press(button));
+</script></html>

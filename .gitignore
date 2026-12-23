@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+logs/
+runs/
+.DS_Store
+a4.wav
