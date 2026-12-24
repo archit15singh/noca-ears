@@ -41,6 +41,8 @@ Nearby frequencies can cancel, briefly driving the envelope close to zero. The o
 
 Both triangles and four of six beat examples passed all three starts. Both remaining pairs, every square wave and both sawtooths failed. The 220 Hz square reached 4.03% error on the first start, outside the 3% limit. Even a close match on the first six harmonics can miss the full spectrum. Pink noise was rejected before the browser because its strongest frequency was outside the observer's range. We count that as three scheduled misses, so each policy actually ran 39 browser trials. The three starts per file test consistency, not additional independent signals.
 
+The [live NOCA run](evidence/challenge-live.json) matched the first Playwright start on every verdict and every reported error. Six of 14 scheduled cases passed, including four of the ten fresh files. The 220 Hz square was retried after the decoder fix. We verified the other 13 files yielded byte-identical first half-seconds under both decoder settings.
+
 ### Replay the URL benchmark
 
 Install curl and FFmpeg alongside the Python prerequisites below. The runner fetches only the declared Commons files, saves them under `runs/signals`, records source hashes and writes JSON traces and screenshots. Compare the hashes to the reports above if a source changes. No source audio is committed for this benchmark.
@@ -55,6 +57,7 @@ python signals.py --out runs/live --noca --trials 1
 python signals.py --challenge --legacy --out runs/before
 python signals.py --challenge --out runs/after
 python signals.py --challenge --only SoundBeats2.ogg --out runs/beats
+python signals.py --challenge --noca --trials 1 --out runs/challenge-live
 ```
 
 ## Reproduce

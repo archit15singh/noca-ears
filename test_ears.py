@@ -120,13 +120,13 @@ class TestListening(unittest.TestCase):
         manifest = json.loads((base/'challenge.json').read_text())
         expected = [(k, commons(name)) for k, files in manifest.items() for name in files]
         hashes = {}
-        for label in ['before', 'after']:
+        for label in ['before', 'after', 'challenge-live']:
             rows = json.loads((base/'evidence'/(label+'.json')).read_text())
             self.assertEqual([(x['group'], x['source']) for x in rows], expected)
             for row in rows:
                 self.assertEqual(hashes.setdefault(row['source'], row['sha256']), row['sha256'])
                 self.assertEqual(row['legacy'], label == 'before')
-                self.assertEqual(len(row['passed']), 3)
+                self.assertEqual(len(row['passed']), 1 if label == 'challenge-live' else 3)
                 if 'rejected' in row:
                     self.assertFalse(any(row['passed']))
                     continue
