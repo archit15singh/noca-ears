@@ -1,5 +1,41 @@
 # NOCA Ears
 
+Can a browser agent steer with the screen hidden? **Abyss Relay** puts a submarine through 12 gates. The pilot hears two overlapping test signals. A 1 kHz beacon marks the next gate, a louder 440 Hz vent draws it off course, and a cross-current pushes it sideways.
+
+![Silent Chromium replay showing a submarine steering toward the quieter green beacon](evidence/relay.gif)
+
+[Run report and first course trace](evidence/relay.json) · [Pilot](pilot.py) · [Game](relay/game.js) · [Public-domain recording credits](relay/SOURCES.md)
+
+| Hidden Chromium run | Gates cleared across 12 courses |
+| --- | ---: |
+| Compare stereo levels at 1 kHz | **144 / 144** |
+| Follow the louder channel overall | 3 / 144 |
+| Mix down to mono first | 28 / 144 |
+
+Each course has nine lanes. Reach the exact gate lane in four turns. A current moves the sub one lane after the second turn. Every new gate is at most three lanes from the previous one, so a perfect run is possible. Two development courses used seeds 12–13. We froze the pilot and test range at `d1b4192` before running seeds 81001–81012. All three policies got the same courses. The mono pilot always holds its lane because both channels are identical.
+
+Chromium mixes two existing recordings through Web Audio stereo panners. The canvas stays hidden and never draws during evaluation. The referee sends [the pilot process](pilot.py) only 120 ms of stereo PCM16 per turn on stdin. It gets one integer back, presses a real arrow key through Playwright, and reads the score after the finish. The pilot has no page handle, screenshots, game coordinates, course seed or score feedback. Process separation makes this interface auditable but isn't a security sandbox.
+
+The GIF is a silent spectator replay of the first course. The recorder checks all 48 moves and resulting positions against the hidden run. Playback timing and interpolation are for presentation. This game tests a known frequency and reliable stereo panning with discrete turns. It doesn't measure reaction time or performance on unfamiliar game audio. The game uses Playwright. The separate synth experiment below also runs through the NOCA controller.
+
+### Run the race
+
+Use Python 3.10+ and a fresh output directory. The recordings are included. FFmpeg is needed only for the GIF here.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python -m unittest
+python race.py --out runs/relay
+python race.py --demo --out runs/replay
+```
+
+To play yourself, run `python -m http.server 8090 --bind 127.0.0.1 --directory relay` and open [the local game](http://127.0.0.1:8090). Start at low volume with stereo headphones, enable sound, then hide the view. Press **←** or **→** toward the higher tone. Press **↓** to stay put when it's centered. Reveal the view after 48 moves to check your score.
+
+## Tuning a browser synth by ear
+
 Can a browser agent tune a synth using only the sound that comes back after each click?
 
 [Hear the NOCA run](evidence/noca/sequence.wav) · [Reference](evidence/noca/reference.wav) · [Starting patch](evidence/noca/start.wav) · [Final patch](evidence/noca/final.wav)

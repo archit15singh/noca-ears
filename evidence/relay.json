@@ -1,0 +1,1221 @@
+{
+  "seeds": [
+    81001,
+    81002,
+    81003,
+    81004,
+    81005,
+    81006,
+    81007,
+    81008,
+    81009,
+    81010,
+    81011,
+    81012
+  ],
+  "scores": {
+    "beacon": [
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "energy": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "mono": [
+      5,
+      2,
+      4,
+      4,
+      2,
+      0,
+      3,
+      3,
+      0,
+      2,
+      3,
+      0
+    ]
+  },
+  "first_course": {
+    "beacon": [
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 2,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -3,
+        "verdict": true
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 2,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 1,
+        "x": 4,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 4,
+        "vent": 0,
+        "verdict": true
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": -1,
+        "x": 1,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -4,
+        "verdict": true
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 2,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 1,
+        "x": 4,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -3,
+        "verdict": true
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 2,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 1,
+        "x": 2,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -4,
+        "verdict": true
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 0,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": -1,
+        "x": -1,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 0,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 0,
+        "target": 0,
+        "vent": -4,
+        "verdict": true
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 1,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 1,
+        "x": 3,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -4,
+        "verdict": true
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 2,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": -1,
+        "x": 0,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 0,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 0,
+        "target": 0,
+        "vent": 4,
+        "verdict": true
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 2,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": 4,
+        "verdict": true
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 2,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 1,
+        "x": 4,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 4,
+        "vent": -1,
+        "verdict": true
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 1,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 2,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": 4,
+        "verdict": true
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 2,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": -1,
+        "x": 2,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -3,
+        "verdict": true
+      }
+    ],
+    "energy": [
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -1,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 1,
+        "x": -1,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -2,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -3,
+        "target": 1,
+        "vent": -3,
+        "verdict": false
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": -2,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 1,
+        "x": 0,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 1,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 4,
+        "vent": 0,
+        "verdict": false
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 0,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": -1,
+        "x": -2,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -3,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -4,
+        "target": 1,
+        "vent": -4,
+        "verdict": false
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": -3,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": -2,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -3,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": -3,
+        "target": 3,
+        "vent": -3,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": -3,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": -2,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -3,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": -3,
+        "target": 1,
+        "vent": -4,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": -3,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": -1,
+        "x": -4,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": -3,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": -3,
+        "target": 0,
+        "vent": -4,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": -3,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": -2,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -3,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": -3,
+        "target": 3,
+        "vent": -4,
+        "verdict": false
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": -2,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": -1,
+        "x": -2,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": -1,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 0,
+        "target": 0,
+        "vent": 4,
+        "verdict": true
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 1,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": false
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 2,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 1,
+        "x": 2,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 1,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 0,
+        "target": 4,
+        "vent": -1,
+        "verdict": false
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 1,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 1,
+        "current": 0,
+        "x": 4,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": false
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": 2,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": -1,
+        "x": 0,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -1,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": -1,
+        "current": 0,
+        "x": -2,
+        "target": 3,
+        "vent": -3,
+        "verdict": false
+      }
+    ],
+    "mono": [
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 0,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 1,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -3,
+        "verdict": true
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 2,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 4,
+        "vent": 0,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 4,
+        "vent": 0,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": -1,
+        "x": 1,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 1,
+        "vent": -4,
+        "verdict": true
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 1,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 2,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 3,
+        "vent": -3,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 3,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": -4,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": -1,
+        "x": 2,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 0,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 0,
+        "vent": -4,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 3,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -4,
+        "verdict": true
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": -1,
+        "x": 2,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 0,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 0,
+        "vent": 4,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 2,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 1,
+        "vent": 4,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 4,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 4,
+        "vent": -1,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 4,
+        "vent": -1,
+        "verdict": true
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 1,
+        "x": 4,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 1,
+        "vent": 4,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 1,
+        "vent": 4,
+        "verdict": false
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 4,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": -1,
+        "x": 3,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -3,
+        "verdict": null
+      },
+      {
+        "delta": 0,
+        "current": 0,
+        "x": 3,
+        "target": 3,
+        "vent": -3,
+        "verdict": true
+      }
+    ]
+  },
+  "browser": "161.0.8219.4"
+}
