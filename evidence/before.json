@@ -1,0 +1,366 @@
+[
+  {
+    "group": "tuning",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Triangle_wave_1000.ogg",
+    "sha256": "80cc42fb82a4842309512f2af02357e942cd91d069f2cc4ba1166c02b3edec3f",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 1000.0,
+    "db": -7.669,
+    "passed": [
+      true,
+      true,
+      true
+    ],
+    "relative_error": [
+      0.008448,
+      0.008526,
+      0.008461
+    ],
+    "actions": [
+      4,
+      3,
+      4
+    ]
+  },
+  {
+    "group": "tuning",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/56/Square-440Hz.ogg",
+    "sha256": "188c33ca380f4b607ecd63a3d171669542e5685a7108af0d1e82ad53f0102047",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 440.0003,
+    "db": -1.8962,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.086766,
+      0.086667,
+      0.086697
+    ],
+    "actions": [
+      1,
+      4,
+      1
+    ]
+  },
+  {
+    "group": "tuning",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/93/Sawtooth-440Hz.ogg",
+    "sha256": "aa6d45fff8977d6cfc7f9e95acf16db871c7791e54ab763945bef659bd5c502b",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 441.0,
+    "db": -6.7395,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.088948,
+      0.088879,
+      0.088865
+    ],
+    "actions": [
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "group": "tuning",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8c/SoundBeats2.ogg",
+    "sha256": "1050df90d849ba07063a4a78362fc00af76d5659bcab78e04521da231b1e8ac9",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 440.8525,
+    "db": -7.6438,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.248279,
+      0.248414,
+      0.248317
+    ],
+    "actions": [
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/df/220_Hz_anti-aliased_triangle_wave.ogg",
+    "sha256": "9791e8be454e0e22878f71061f455575bb6dc07af200b373a59df700c7dfdd81",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 220.0002,
+    "db": -8.9756,
+    "passed": [
+      true,
+      true,
+      true
+    ],
+    "relative_error": [
+      0.008182,
+      0.008148,
+      0.008168
+    ],
+    "actions": [
+      4,
+      3,
+      4
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/08/220_Hz_anti-aliased_square_wave.ogg",
+    "sha256": "bd0e4d6a75a8bdc85e1015afe6134b931ea99e117a4633daf4e51811910044f6",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 219.9987,
+    "db": -8.9924,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.04033,
+      0.040274,
+      0.040271
+    ],
+    "actions": [
+      1,
+      4,
+      1
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/01/220_Hz_anti-aliased_sawtooth_wave.ogg",
+    "sha256": "ed4a0b1a7f1788db8281d07e3f3eee4509c0d9454ffcacdffc1b003148e7425b",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 219.999,
+    "db": -9.0948,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.080597,
+      0.080336,
+      0.080388
+    ],
+    "actions": [
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/92/Square_wave_1000.ogg",
+    "sha256": "0807e8d62fe593915dab52261353eb1a923268c6958f70c495ff33c831d42ad4",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 999.955,
+    "db": -2.9179,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.156114,
+      0.156114,
+      0.156142
+    ],
+    "actions": [
+      2,
+      5,
+      2
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Beats-440Hz-441Hz-(beat-frequency-1Hz)-3s.ogg",
+    "sha256": "68fa3604aa0a5f8434d0f2ff65db354da364cfbb8002c168f9d914bc348aded5",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 440.4992,
+    "db": -5.9559,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.07065,
+      0.070653,
+      0.070653
+    ],
+    "actions": [
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Beatfrequency.ogg",
+    "sha256": "9fb7e1322f5d13d8833322b4d56bbccc1bcf0d9eb1e32a60519a63e2d6147b58",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 221.0132,
+    "db": -11.2026,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      1.070187,
+      1.001474,
+      1.070069
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/98/Beat.ogg",
+    "sha256": "b6e0530983d3462e9821ba5e9686b0a457c67a8c4e9990d6472d198a1df838c9",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 219.9949,
+    "db": -7.1003,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.820944,
+      0.818869,
+      0.82003
+    ],
+    "actions": [
+      1,
+      4,
+      1
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Beat_-_superposition_of_104hz_and_110hz_sine_waves.ogg",
+    "sha256": "7b97c80c5553ac0742ca274a39eb125b0c3d70eed6f802e6dbabbeddb58fd0f7",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 110.0008,
+    "db": -2.9938,
+    "passed": [
+      true,
+      true,
+      true
+    ],
+    "relative_error": [
+      0.01084,
+      0.010844,
+      0.010842
+    ],
+    "actions": [
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Batimiento.ogg",
+    "sha256": "110743a5b6f5d0047dfd84565c1e241c7f364006c115b3afdda6f53adec407bc",
+    "legacy": true,
+    "trials": 3,
+    "driver": "161.0.8219.4",
+    "coarse": false,
+    "seed": 84,
+    "hz": 439.5004,
+    "db": -8.0683,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.074387,
+      0.074359,
+      0.074376
+    ],
+    "actions": [
+      3,
+      2,
+      3
+    ]
+  },
+  {
+    "group": "fresh",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Pink_noise.ogg",
+    "sha256": "3b79b0a513cbec1f4299026ccad3dbe72a83edb9350f6da7dbda46f6531e0d92",
+    "legacy": true,
+    "trials": 3,
+    "rejected": "Dominant frequency outside 50\u20131500 Hz",
+    "passed": [
+      false,
+      false,
+      false
+    ]
+  }
+]

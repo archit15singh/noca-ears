@@ -27,6 +27,20 @@ A [live NOCA browser run](evidence/live.json) repeated the first start on all te
 
 A scalar pitch and level trim alone left about 5.74% spectral error on the first 1,000 Hz file. Its level and instantaneous frequency fluctuate. For near-sine targets, the policy now shifts the carrier to zero frequency and measures its slow variation below 90 Hz or 45% of the carrier, whichever is lower. When variation is large enough, it sends 125 gain and frequency-offset pairs together with the trim. These are automation parameters sampled every 4 ms. Each trim counts as one adjustment, including any automation. The synth generates the oscillator output independently. The final score uses the same 3% spectral threshold as before.
 
+### What breaks beyond sine waves?
+
+[Fourteen more Commons recordings](challenge.json) include triangle, square and sawtooth waves, beating tone pairs and pink noise. The first four informed development. The other ten were selected by description and first measured after commit `35779cf` froze the policy. After freezing, we added a 10 ms decode margin to work around FFmpeg returning 23,984 samples on one file. Both policies still receive exactly the first 24,000 samples.
+
+| Playwright trials | [Previous fine controls](evidence/before.json) | [Deep dip tracking](evidence/after.json) |
+| --- | ---: | ---: |
+| Four development files | 3/12 | 6/12 |
+| Ten fresh files | 6/30 | 12/30 |
+| Total | 9/42 | 18/42 |
+
+Nearby frequencies can cancel, briefly driving the envelope close to zero. The old controller discarded automation whenever gain dipped below 20%. The new one reflects the demodulated signal at both ends before filtering and measures phase changes up to half a turn per 4 ms step. On the first start for [440 and 441 Hz](https://commons.wikimedia.org/wiki/File:Beats-440Hz-441Hz-(beat-frequency-1Hz)-3s.ogg), spectral error fell from 7.07% to 0.14%. The [original ten files](evidence/regression.json) still passed 30/30.
+
+Both triangles and four of six beat examples passed all three starts. Both remaining pairs, every square wave and both sawtooths failed. The 220 Hz square reached 4.03% error on the first start, outside the 3% limit. Even a close match on the first six harmonics can miss the full spectrum. Pink noise was rejected before the browser because its strongest frequency was outside the observer's range. We count that as three scheduled misses, so each policy actually ran 39 browser trials. The three starts per file test consistency, not additional independent signals.
+
 ### Replay the URL benchmark
 
 Install curl and FFmpeg alongside the Python prerequisites below. The runner fetches only the declared Commons files, saves them under `runs/signals`, records source hashes and writes JSON traces and screenshots. Compare the hashes to the reports above if a source changes. No source audio is committed for this benchmark.
@@ -37,6 +51,10 @@ python signals.py --out runs/buttons --coarse  # exits 1 on observed misses
 python plot.py runs/buttons/1000Hz/report.json runs/fine/1000Hz/report.json > runs/trace.svg
 # With a running standalone controller
 python signals.py --out runs/live --noca --trials 1
+# Both challenge runs exit 1 on observed misses
+python signals.py --challenge --legacy --out runs/before
+python signals.py --challenge --out runs/after
+python signals.py --challenge --only SoundBeats2.ogg --out runs/beats
 ```
 
 ## Reproduce

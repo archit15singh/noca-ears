@@ -98,3 +98,38 @@ class TestListening(unittest.TestCase):
                 for error, passed in zip(row['relative_error'], row['passed'], strict=True):
                     if passed:
                         self.assertLess(error, .03)
+
+    def test_null_tracking(self):
+        from ears import modulation, read_wav
+        from pathlib import Path
+        x = read_wav(Path(__file__).parent/'evidence/external/reference.wav')
+        # Fade a recorded fixture to zero in the middle. No audio output.
+        dip = x*np.abs(np.linspace(-1, 1, len(x)))
+        ref = hear(dip)
+        self.assertEqual(modulation(dip, ref, legacy=True), '')
+        values = np.fromstring(modulation(dip, ref)[1:], sep=',').reshape(125, 2)
+        self.assertTrue(np.isfinite(values).all())
+        self.assertLess(values[:, 0].min(), .05)
+        self.assertLessEqual(abs(values[:, 1]).max(), 125)
+
+    def test_challenge_reports(self):
+        import json
+        from pathlib import Path
+        from signals import commons
+        base = Path(__file__).parent
+        manifest = json.loads((base/'challenge.json').read_text())
+        expected = [(k, commons(name)) for k, files in manifest.items() for name in files]
+        hashes = {}
+        for label in ['before', 'after']:
+            rows = json.loads((base/'evidence'/(label+'.json')).read_text())
+            self.assertEqual([(x['group'], x['source']) for x in rows], expected)
+            for row in rows:
+                self.assertEqual(hashes.setdefault(row['source'], row['sha256']), row['sha256'])
+                self.assertEqual(row['legacy'], label == 'before')
+                self.assertEqual(len(row['passed']), 3)
+                if 'rejected' in row:
+                    self.assertFalse(any(row['passed']))
+                    continue
+                for passed, error in zip(row['passed'], row['relative_error'], strict=True):
+                    if passed:
+                        self.assertLess(error, .03)

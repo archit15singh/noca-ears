@@ -22,8 +22,9 @@ def decode(name, folder):
         subprocess.run(['curl', '-fsSL', '--max-time', '25', '--max-filesize', '5000000',
                         '-o', str(temp), commons(name)], check=True)
         temp.replace(ogg)
+    # Decode with a margin for timestamp rounding. read_wav takes exactly 24000 samples.
     subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y', '-protocol_whitelist', 'file',
-                    '-f', 'ogg', '-i', str(ogg), '-t', '0.5', '-ac', '1', '-ar', '48000',
+                    '-f', 'ogg', '-i', str(ogg), '-t', '0.51', '-ac', '1', '-ar', '48000',
                     '-c:a', 'pcm_s16le', str(audio)], check=True)
     return read_wav(audio), hashlib.sha256(ogg.read_bytes()).hexdigest()
 
@@ -35,6 +36,7 @@ if __name__ == '__main__':
     parser.add_argument('--coarse', action='store_true')
     parser.add_argument('--challenge', action='store_true')
     parser.add_argument('--legacy', action='store_true', help='Previous fine controller without deep dip tracking')
+    parser.add_argument('--only', help='Run one file from the manifest')
     parser.add_argument('--noca', action='store_true')
     parser.add_argument('--trials', type=int, default=3)
     args = parser.parse_args()
@@ -47,6 +49,8 @@ if __name__ == '__main__':
     failed = False
     for group, names in source.items():
         for name in names:
+            if args.only and name != args.only:
+                continue
             row = dict(group=group, source=commons(name))
             rows.append(row)
             print(name, flush=True)
@@ -81,4 +85,6 @@ if __name__ == '__main__':
                        actions=[len(t['observation']['trace'])-1 for t in trials])
             (args.out/'summary.json').write_text(json.dumps(rows, indent=2)+'\n')
     (args.out/'summary.json').write_text(json.dumps(rows, indent=2)+'\n')
+    if not rows:
+        parser.error('not in manifest')
     raise SystemExit(int(failed))
