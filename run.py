@@ -82,7 +82,7 @@ def write_wav(dest, samples):
         w.writeframes((np.clip(samples, -1, 1) * 32767).astype('<i2').tobytes())
 
 
-def evaluate(out, seed, trials, driver, external=None, *, audio=True, coarse=False):
+def evaluate(out, seed, trials, driver, external=None, *, audio=True, coarse=False, legacy=False):
     rng = random.Random(seed)
     out.mkdir(parents=True, exist_ok=False)
     report = dict(seed=seed, trials=[])
@@ -104,7 +104,7 @@ def evaluate(out, seed, trials, driver, external=None, *, audio=True, coarse=Fal
                 recordings.append(block)
                 return block
 
-            result = match(listen, policy=fine_decide if external is not None and not coarse else decide)
+            result = match(listen, legacy=legacy, policy=fine_decide if external is not None and not coarse else decide)
             # Score the final PCM independently of the policy's stop decision.
             difference = np.max(np.abs(recordings[0] - recordings[-1]))
             # External files can differ in phase and have PCM16 quantization.

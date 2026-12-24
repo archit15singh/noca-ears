@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from ears import read_wav
+from ears import read_wav, hear
 from run import chromium, evaluate
 
 
@@ -33,6 +33,8 @@ if __name__ == '__main__':
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--cache', type=Path, default=Path('runs/signals'))
     parser.add_argument('--coarse', action='store_true')
+    parser.add_argument('--challenge', action='store_true')
+    parser.add_argument('--legacy', action='store_true', help='Previous fine controller without deep dip tracking')
     parser.add_argument('--noca', action='store_true')
     parser.add_argument('--trials', type=int, default=3)
     args = parser.parse_args()
@@ -40,7 +42,7 @@ if __name__ == '__main__':
         parser.error('positive trial count required')
     args.cache.mkdir(parents=True, exist_ok=True)
     args.out.mkdir(parents=True, exist_ok=False)
-    source = json.loads(Path(__file__).with_name('signals.json').read_text())
+    source = json.loads(Path(__file__).with_name('challenge.json' if args.challenge else 'signals.json').read_text())
     rows = []
     failed = False
     for group, names in source.items():
@@ -54,12 +56,20 @@ if __name__ == '__main__':
                 row['unavailable'] = type(e).__name__
                 failed = True
                 continue
+            if args.challenge:
+                row.update(legacy=args.legacy, trials=args.trials)
+            try:
+                hear(pcm)
+            except ValueError as exc:
+                row.update(rejected=str(exc), passed=[False]*args.trials)
+                failed = True
+                continue
             driver = chromium(False)
             if args.noca:
                 from noca import controller
                 driver = controller()
             folder = args.out/name[:-4]
-            ok = evaluate(folder, 84, args.trials, driver, pcm, audio=False, coarse=args.coarse)
+            ok = evaluate(folder, 84, args.trials, driver, pcm, audio=False, coarse=args.coarse, legacy=args.legacy)
             failed |= not ok
             report = json.loads((folder/'report.json').read_text())
             trials = report['trials']

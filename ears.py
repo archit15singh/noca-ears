@@ -61,7 +61,7 @@ def fine_decide(ref, current):
     return None
 
 
-def modulation(samples, ref):
+def modulation(samples, ref, *, legacy=False):
     """Describe slow AM and FM as relative gain and detune control points."""
     if np.linalg.norm(ref.shape) > .02:
         return ''
@@ -77,16 +77,29 @@ def modulation(samples, ref):
     shift = np.diff(phase)/(2*np.pi*.004)
     if np.std(gain[5:-5]) < .015 and np.std(phase[5:-5]) < .015:
         return ''
-    if np.min(gain) < .2 or np.max(gain) > 2 or abs(shift).max() > ref.hz*.25:
+    if not legacy and np.min(gain) < .2:
+        # Two nearby tones can cancel and flip phase. Reflect the demodulated
+        # signal to avoid introducing a discontinuity across the two edges.
+        extended = np.pad(baseband, 4800, mode='reflect')
+        bins = np.fft.fftfreq(len(extended), 1/48000)
+        smooth = np.fft.ifft(np.fft.fft(extended)*(abs(bins) <= min(90, ref.hz*.45)))
+        envelope = smooth[4800:-4800]
+        knots = np.r_[envelope[::192], envelope[-1]]
+        gain = abs(knots)/np.sqrt(np.mean(abs(envelope)**2))
+        # Phase advances by up to half a turn per 4 ms near a null.
+        shift = np.angle(knots[1:]*knots[:-1].conj())/(2*np.pi*.004)
+    elif np.min(gain) < .2 or abs(shift).max() > ref.hz*.25:
+        return ''
+    if np.max(gain) > 2:
         return ''
     return ',' + ','.join(f'{g:.4f},{d:.3f}' for g, d in zip(gain[:-1], shift))
 
 
-def match(listen, limit=24, policy=decide):
+def match(listen, limit=24, policy=decide, *, legacy=False):
     """listen(button_label) must click the UI and return one mono PCM block."""
     samples = listen('Reference')
     reference = hear(samples)
-    curve = modulation(samples, reference) if policy is fine_decide else ''
+    curve = modulation(samples, reference, legacy=legacy) if policy is fine_decide else ''
     trace = []
     action = 'Sample'
     for _ in range(limit + 1):

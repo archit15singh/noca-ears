@@ -1,0 +1,4 @@
+{
+  "tuning": ["Triangle_wave_1000.ogg","Square-440Hz.ogg","Sawtooth-440Hz.ogg","SoundBeats2.ogg"],
+  "fresh": ["220_Hz_anti-aliased_triangle_wave.ogg","220_Hz_anti-aliased_square_wave.ogg","220_Hz_anti-aliased_sawtooth_wave.ogg","Square_wave_1000.ogg","Beats-440Hz-441Hz-(beat-frequency-1Hz)-3s.ogg","Beatfrequency.ogg","Beat.ogg","Beat_-_superposition_of_104hz_and_110hz_sine_waves.ogg","Batimiento.ogg","Pink_noise.ogg"]
+}
