@@ -51,17 +51,53 @@ def decide(ref, current):
     return None
 
 
-def match(listen, limit=24):
+def fine_decide(ref, current):
+    """Relative correction in cents and dB for arbitrary steady external tones."""
+    cents, shape, level = errors(ref, current)
+    if shape > .035:
+        return 'Next wave'
+    if abs(cents) > .03 or abs(level) > .04:
+        return f'Trim {cents:.4f},{level:.4f}'
+    return None
+
+
+def modulation(samples, ref):
+    """Describe slow AM and FM as relative gain and detune control points."""
+    if np.linalg.norm(ref.shape) > .02:
+        return ''
+    t = np.arange(len(samples))/48000
+    baseband = 2*np.asarray(samples) * np.exp(-2j*np.pi*ref.hz*t)
+    freq = np.fft.fftfreq(len(samples), 1/48000)
+    filtered = np.fft.ifft(np.fft.fft(baseband)*(abs(freq) <= min(90, ref.hz*.45)))
+    # 4 ms knots. Include one final knot to cover the end of the note.
+    knots = np.r_[filtered[::192], filtered[-1]]
+    level = np.abs(knots)
+    gain = level / np.sqrt(np.mean(level**2))
+    phase = np.unwrap(np.angle(knots))
+    shift = np.diff(phase)/(2*np.pi*.004)
+    if np.std(gain[5:-5]) < .015 and np.std(phase[5:-5]) < .015:
+        return ''
+    if np.min(gain) < .2 or np.max(gain) > 2 or abs(shift).max() > ref.hz*.25:
+        return ''
+    return ',' + ','.join(f'{g:.4f},{d:.3f}' for g, d in zip(gain[:-1], shift))
+
+
+def match(listen, limit=24, policy=decide):
     """listen(button_label) must click the UI and return one mono PCM block."""
-    reference = hear(listen('Reference'))
+    samples = listen('Reference')
+    reference = hear(samples)
+    curve = modulation(samples, reference) if policy is fine_decide else ''
     trace = []
     action = 'Sample'
     for _ in range(limit + 1):
         note = hear(listen(action))
         trace.append(dict(action=action, **note.summary(),
                           errors=np.round(errors(reference, note), 4).tolist()))
-        action = decide(reference, note)
-        if action is None:
+        action = policy(reference, note)
+        if curve and action != 'Next wave':
+            action = (action or 'Trim 0,0') + curve
+            curve = ''
+        elif action is None:
             break
     return dict(target=reference.summary(), trace=trace, matched=action is None)
 

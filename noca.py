@@ -39,6 +39,15 @@ def controller():
         call('navigation/go_to_url', url=url)
 
     def click(label):
+        if label.startswith('Trim '):
+            state = call('state/get_current_state')['result']
+            inputs = re.findall(r'\[(\d+)\]<input\b[^>]*aria-label=Trim(?=\s|/|>)',
+                                state['interactive_elements'])
+            if state.get('url') != current or len(inputs) != 1:
+                raise RuntimeError('Expected one Trim input on this page')
+            call('interaction/input_text', index=int(inputs[0]), text=label[5:])
+            label = 'Apply trim'
+
         for _ in range(12):
             state = call('state/get_current_state')['result']
             if state.get('url') == current:

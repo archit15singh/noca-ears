@@ -11,7 +11,7 @@ from threading import Thread
 
 import numpy as np
 
-from ears import match, read_wav
+from ears import match, read_wav, decide, fine_decide
 
 
 @contextmanager
@@ -67,6 +67,9 @@ def chromium(headed):
         page.set_default_timeout(5000)
 
         def click(label):
+            if label.startswith('Trim '):
+                page.get_by_role('textbox', name='Trim').fill(label[5:])
+                label = 'Apply trim'
             page.get_by_role('button', name=label, exact=True).click()
 
         yield page.goto, click, lambda dest: page.screenshot(path=dest, full_page=True), browser.version
@@ -79,7 +82,7 @@ def write_wav(dest, samples):
         w.writeframes((np.clip(samples, -1, 1) * 32767).astype('<i2').tobytes())
 
 
-def evaluate(out, seed, trials, driver, external=None):
+def evaluate(out, seed, trials, driver, external=None, *, audio=True, coarse=False):
     rng = random.Random(seed)
     out.mkdir(parents=True, exist_ok=False)
     report = dict(seed=seed, trials=[])
@@ -101,7 +104,7 @@ def evaluate(out, seed, trials, driver, external=None):
                 recordings.append(block)
                 return block
 
-            result = match(listen)
+            result = match(listen, policy=fine_decide if external is not None and not coarse else decide)
             # Score the final PCM independently of the policy's stop decision.
             difference = np.max(np.abs(recordings[0] - recordings[-1]))
             # External files can differ in phase and have PCM16 quantization.
@@ -118,6 +121,7 @@ def evaluate(out, seed, trials, driver, external=None):
             print(i, task, len(recordings)-2, 'moves', 'PASS' if passed else 'FAIL', flush=True)
             if i == 0:
                 screenshot(out/'match.png')
+            if i == 0 and audio:
                 for name, x in zip(('reference', 'start', 'final'), (recordings[0], recordings[1], recordings[-1])):
                     write_wav(out/(name+'.wav'), x)
                 write_wav(out/'sequence.wav', np.concatenate([np.r_[x, np.zeros(7200)] for x in recordings]))
@@ -133,6 +137,8 @@ if __name__ == '__main__':
     parser.add_argument('--headed', action='store_true')
     parser.add_argument('--noca', action='store_true')
     parser.add_argument('--reference', type=Path, help='48 kHz PCM16 WAV, first half second')
+    parser.add_argument('--no-audio', action='store_true', help='Skip writing recordings')
+    parser.add_argument('--coarse', action='store_true', help='Use the original discrete controls')
     args = parser.parse_args()
     if args.noca:
         from noca import controller
@@ -142,4 +148,5 @@ if __name__ == '__main__':
     if args.trials < 1:
         parser.error('trials must be positive')
     raise SystemExit(0 if evaluate(args.out, args.seed, args.trials, driver,
-                                   read_wav(args.reference) if args.reference else None) else 1)
+                                   read_wav(args.reference) if args.reference else None,
+                                   audio=not args.no_audio, coarse=args.coarse) else 1)

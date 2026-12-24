@@ -1,0 +1,4 @@
+{
+  "regression": ["1000Hz.ogg", "440_Hz.ogg", "500Hz.ogg", "Sine_wave_440.ogg"],
+  "holdout": ["Sine_Wave_100Hz_30s.ogg", "100Hz_sinus_sound.ogg", "852_Hz_Tone.ogg", "1209_Hz_Tone.ogg", "Sine_Wave_70Hz_30s.ogg", "500_hz_sinus_tone.ogg"]
+}
