@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490">
+<rect width="1120" height="490" fill="#10161c" rx="18"/>
+<g font-family="system-ui, sans-serif">
+<text x="40" y="45" font-size="16" fill="#c4ff85">NOCA   /   EARS      +      EXTERNAL TEST SIGNAL</text>
+<text x="40" y="94" font-size="37" fill="#fff">Chasing 999.99 Hz</text>
+<text x="660" y="82" font-size="16" fill="#b1c0d0">One start  /  Two controllers  /  Same scoring rule</text>
+<text x="40" y="147" font-size="23" fill="#fff">Semitone buttons</text>
+<text x="40" y="184" font-size="17" fill="#ff977b">24 moves   •   103.76% spectral error</text>
+<text x="40" y="396.0" font-size="14" fill="#b1c0d0">500</text>
+<path d="M92,391.0h416" stroke="#354250"/>
+<text x="40" y="316.0" font-size="14" fill="#b1c0d0">750</text>
+<path d="M92,311.0h416" stroke="#354250"/>
+<text x="40" y="236.0" font-size="14" fill="#b1c0d0">1000</text>
+<path d="M92,231.0h416" stroke="#354250"/>
+<circle cx="92.0" cy="392.957472" r="3.6" fill="#ff977b"/>
+<circle cx="109.33333333333333" cy="340.038368" r="3.6" fill="#ff977b"/>
+<circle cx="126.66666666666666" cy="269.4" r="3.6" fill="#ff977b"/>
+<circle cx="144.0" cy="252.65529600000002" r="3.6" fill="#ff977b"/>
+<circle cx="161.33333333333331" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="178.66666666666669" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="196.0" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="213.33333333333331" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="230.66666666666666" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="248.0" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="265.33333333333337" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="282.66666666666663" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="300.0" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="317.33333333333337" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="334.66666666666663" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="352.0" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="369.3333333333333" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="386.6666666666667" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="404.0" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="421.3333333333333" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="438.6666666666667" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="456.0" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="473.3333333333333" cy="234.914752" r="3.6" fill="#ff977b"/>
+<circle cx="490.6666666666667" cy="216.11926399999996" r="3.6" fill="#ff977b"/>
+<circle cx="508.0" cy="234.914752" r="3.6" fill="#ff977b"/>
+<polyline points="92.0,393.0 109.3,340.0 126.7,269.4 144.0,252.7 161.3,234.9 178.7,216.1 196.0,234.9 213.3,216.1 230.7,234.9 248.0,216.1 265.3,234.9 282.7,216.1 300.0,234.9 317.3,216.1 334.7,234.9 352.0,216.1 369.3,234.9 386.7,216.1 404.0,234.9 421.3,216.1 438.7,234.9 456.0,216.1 473.3,234.9 490.7,216.1 508.0,234.9" fill="none" stroke="#ff977b" stroke-width="2"/>
+<text x="92" y="435" font-size="14" fill="#b1c0d0">Start</text>
+<text x="415" y="435" font-size="16" fill="#ff977b">987.77 Hz</text>
+<text x="580" y="147" font-size="23" fill="#fff">Continuous trim</text>
+<text x="580" y="184" font-size="17" fill="#c4ff85">3 moves   •   0.57% spectral error</text>
+<text x="580" y="396.0" font-size="14" fill="#b1c0d0">500</text>
+<path d="M632,391.0h416" stroke="#354250"/>
+<text x="580" y="316.0" font-size="14" fill="#b1c0d0">750</text>
+<path d="M632,311.0h416" stroke="#354250"/>
+<text x="580" y="236.0" font-size="14" fill="#b1c0d0">1000</text>
+<path d="M632,231.0h416" stroke="#354250"/>
+<circle cx="632.0" cy="392.957472" r="3.6" fill="#c4ff85"/>
+<circle cx="770.6666666666666" cy="392.957472" r="3.6" fill="#c4ff85"/>
+<circle cx="909.3333333333333" cy="392.957472" r="3.6" fill="#c4ff85"/>
+<circle cx="1048.0" cy="231.00288" r="3.6" fill="#c4ff85"/>
+<polyline points="632.0,393.0 770.7,393.0 909.3,393.0 1048.0,231.0" fill="none" stroke="#c4ff85" stroke-width="2"/>
+<text x="632" y="435" font-size="14" fill="#b1c0d0">Start</text>
+<text x="955" y="435" font-size="16" fill="#c4ff85">999.99 Hz</text>
+</g></svg>

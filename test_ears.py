@@ -58,3 +58,43 @@ class TestListening(unittest.TestCase):
                                  for f in ('reference', 'start', 'final')]
             self.assertIsNotNone(decide(ref, start))
             self.assertIsNone(decide(ref, final))
+
+    def test_relative_controls(self):
+        from ears import fine_decide
+        reference = hear(tone(500, .4))
+        label = fine_decide(reference, hear(tone(440)))
+        cents, gain = map(float, label.removeprefix('Trim ').split(','))
+        self.assertAlmostEqual(440*2**(cents/1200), 500, places=2)
+        self.assertAlmostEqual(.1*10**(gain/20), .4, places=3)
+        self.assertIsNone(fine_decide(reference, reference))
+
+    def test_modulation(self):
+        from ears import modulation
+        steady = tone(500)
+        self.assertEqual(modulation(steady, hear(steady)), '')
+        varying = steady*(1+.09*tone(18, 1))
+        curve = modulation(varying, hear(varying))
+        self.assertEqual(len(curve.split(','))-1, 250)
+        pairs = np.fromstring(curve[1:], sep=',').reshape(125, 2)
+        self.assertLess(abs(pairs[:, 1]).max(), .01)
+        self.assertGreater(np.std(pairs[:, 0]), .05)
+
+    def test_signal_reports(self):
+        import json
+        from pathlib import Path
+        from signals import commons
+        base = Path(__file__).parent
+        manifest = json.loads((base/'signals.json').read_text())
+        expected = [(k, commons(name)) for k, files in manifest.items() for name in files]
+        hashes = {}
+        for name in ('frozen', 'discrete', 'live'):
+            data = json.loads((base/'evidence'/(name+'.json')).read_text())
+            self.assertEqual([(x['group'], x['source']) for x in data], expected)
+            for row in data:
+                self.assertEqual(hashes.setdefault(row['source'], row['sha256']), row['sha256'])
+                self.assertEqual(len(row['passed']), 1 if name=='live' else 3)
+                self.assertEqual(row['coarse'], name=='discrete')
+                self.assertEqual(row['seed'], 84)
+                for error, passed in zip(row['relative_error'], row['passed'], strict=True):
+                    if passed:
+                        self.assertLess(error, .03)

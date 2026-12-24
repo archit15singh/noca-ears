@@ -1,0 +1,252 @@
+[
+  {
+    "group": "regression",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/17/1000Hz.ogg",
+    "sha256": "f6d213190ddd88313ea689fadcbce10083932fa2779243ca28d0bafb30d3ba8f",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 999.99,
+    "db": -6.9514,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      1.037625,
+      1.000173,
+      1.04197
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "regression",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/bc/440_Hz.ogg",
+    "sha256": "287abdcdec5b1c83846b72a6dda99e5f8ee996b3f89e4c04a27ce95971638287",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 439.9988,
+    "db": -8.9485,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.604593,
+      0.604593,
+      0.604593
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "regression",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/19/500Hz.ogg",
+    "sha256": "31193e532eb52de7192d81f250e08ee68186a16cdfc870d28fdd1b593e9c0089",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 500.0009,
+    "db": -11.0178,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      1.104111,
+      1.001989,
+      1.106015
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "regression",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/50/Sine_wave_440.ogg",
+    "sha256": "1510677382ea6de9ec73b6a15576459366b182f727d3b4a48332ff0a92c53434",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 439.9998,
+    "db": -3.6994,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.783995,
+      0.783995,
+      0.783995
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "holdout",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/04/Sine_Wave_100Hz_30s.ogg",
+    "sha256": "1a8021d760658505963d8811d475492a7976e66d6291258b1e30854db709e42c",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 100.0,
+    "db": -6.0255,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.865653,
+      0.980279,
+      0.987212
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "holdout",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/7b/100Hz_sinus_sound.ogg",
+    "sha256": "9c0d0d8f0ae6093296e9976fa061de697ed945e01b941b33e52aac2a02bac190",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 100.0019,
+    "db": -4.8962,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.878755,
+      0.982623,
+      0.984729
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "holdout",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/4a/852_Hz_Tone.ogg",
+    "sha256": "9774a2cf03efe5d8337f1f75a6da8f59a60d38440e70cdda2deed7576e7d8224",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 852.0,
+    "db": -8.946,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      1.067142,
+      1.001437,
+      1.067068
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "holdout",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/33/1209_Hz_Tone.ogg",
+    "sha256": "3e2e5814366f074d3f88d6d473a5ac37e13f7795a1050ae8ebbc0c9ab9e67f72",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 1209.0002,
+    "db": -8.9421,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      1.06687,
+      1.001436,
+      1.06687
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "holdout",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Sine_Wave_70Hz_30s.ogg",
+    "sha256": "e121d3b34c108c451707beb29351e9a59054eed7533680ef5c91105a971abeb4",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 69.9998,
+    "db": -6.0237,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      0.781657,
+      0.971369,
+      0.963931
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  },
+  {
+    "group": "holdout",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/54/500_hz_sinus_tone.ogg",
+    "sha256": "f45c25bd8b5d56e351feab10e4c0a38aba56ec1dd501d46b8f66ce8a301f77c9",
+    "driver": "161.0.8219.4",
+    "coarse": true,
+    "seed": 84,
+    "hz": 499.9996,
+    "db": -3.6026,
+    "passed": [
+      false,
+      false,
+      false
+    ],
+    "relative_error": [
+      1.018235,
+      1.000274,
+      1.019079
+    ],
+    "actions": [
+      24,
+      24,
+      24
+    ]
+  }
+]
