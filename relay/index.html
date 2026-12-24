@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abyss Relay • NOCA Ears</title>
+<style>
+body{margin:0;display:grid;place-content:center;min-height:100svh;background:#040d18;color:#b4cbd8;font:15px system-ui}
+canvas{width:min(100vw,960px);display:block}footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px}
+button{padding:10px 15px;border:1px solid #50748a;color:#cfe6ed;border-radius:8px;background:#102436;cursor:pointer}
+button:hover{color:#70ffce}
+</style>
+<canvas width="960" height="600" aria-label="Spectator view of a submarine navigating twelve gates"></canvas>
+<footer>Follow the higher tone. Use ← ↓ → to steer.
+<button id="play">Enable sound</button><button id="blind">Hide view</button><button id="restart">New course</button></footer>
+<script src="view.js"></script>
+<script src="game.js"></script></html>
