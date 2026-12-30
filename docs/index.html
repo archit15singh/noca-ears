@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Abyss Relay • The headphone challenge</title>
+  <meta
+    name="description"
+    content="Can you pick out the quieter, higher tone? Put on headphones and face the autopilot in today's 12-sound challenge."
+  />
+  <meta property="og:title" content="Abyss Relay · Can you hear the gate?" />
+  <meta
+    property="og:description"
+    content="12 sounds. A louder decoy. A submarine on autopilot. Can you match its score by ear?"
+  />
+  <meta
+    property="og:image"
+    content="https://archit15singh.github.io/noca-ears/preview.png"
+  />
+  <meta name="theme-color" content="#051420" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      color-scheme: dark;
+      background: radial-gradient(
+        ellipse at 50% 0,
+        #103342,
+        #051420 55%,
+        #030d17
+      );
+      margin: 0;
+      min-height: 100vh;
+      color: #ebfbff;
+      font: 16px/1.44 system-ui;
+      --a: #7af7cf;
+      --b: #9ebbc9;
+      --o: #ffac7f;
+    }
+    main {
+      width: min(94%, 630px);
+      margin: auto;
+      padding: clamp(12px, 4vh, 50px) 8px 30px;
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      justify-content: space-between;
+    }
+    header,
+    small,
+    summary,
+    .tag {
+      font:
+        600 12px/1.5 ui-monospace,
+        monospace;
+      letter-spacing: 0.08em;
+      color: var(--b);
+      text-transform: uppercase;
+    }
+    header {
+      padding-bottom: 16px;
+      border-bottom: 1px solid #214354;
+    }
+    header b {
+      color: var(--a);
+      font-size: 15px;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      margin: 18px 0 10px;
+    }
+    p {
+      color: #bed5df;
+      margin: 9px 0 16px;
+    }
+    h2 {
+      letter-spacing: -0.03em;
+      margin: 10px 0;
+    }
+    em {
+      font-style: normal;
+      color: var(--a);
+    }
+    button,
+    select {
+      border-radius: 13px;
+      background: #102c3b;
+      color: #e8f9ff;
+      font: 600 16px system-ui;
+      border: 1px solid #2a5063;
+      min-height: 48px;
+      padding: 11px 13px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      flex: 1;
+    }
+    button:hover {
+      border-color: var(--a);
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--o);
+    }
+    .primary {
+      color: #061b24;
+      background: var(--a);
+      width: 100%;
+      border: none;
+      font-size: 18px;
+      margin: 12px 0;
+      min-height: 54px;
+    }
+    .primary:hover {
+      background: #b3ffe6;
+    }
+    nav {
+      margin: 12px 0;
+    }
+    button[aria-pressed="true"] {
+      color: var(--a);
+      border-color: var(--a);
+      background: #103c40;
+    }
+    select {
+      font: 13px monospace;
+      padding: 5px;
+      min-height: 34px;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+      border: 1px solid #255061;
+      background: #081c2a;
+      border-radius: 18px;
+      margin: 15px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      margin-top: 18px;
+      border-top: 1px solid #214354;
+      padding-top: 14px;
+    }
+    details p,
+    footer {
+      font-size: 14px;
+      color: var(--b);
+    }
+    a {
+      color: var(--a);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .pads button {
+      font-size: 20px;
+      min-height: 74px;
+    }
+    .pads small {
+      display: block;
+      font-size: 11px;
+    }
+    #dots {
+      display: flex;
+      gap: 4px;
+      margin: 22px 0 12px;
+    }
+    #dots i {
+      flex: 1;
+      height: 7px;
+      background: #214153;
+      border-radius: 3px;
+    }
+    .score {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    #feedback {
+      min-height: 46px;
+      color: #c7dfeb;
+      margin: 12px auto;
+    }
+    #export {
+      user-select: all;
+      white-space: pre-wrap;
+      font: 15px/1.5 monospace;
+      overflow-wrap: anywhere;
+    }
+    #exit {
+      flex: none;
+      min-height: 34px;
+      font-size: 13px;
+    }
+    #listen {
+      width: 100%;
+      margin-bottom: 14px;
+    }
+    #error {
+      color: var(--o);
+    }
+    @media (max-width: 460px) {
+      body {
+        font-size: 15px;
+      }
+      button {
+        font-size: 14px;
+        padding: 9px 6px;
+      }
+      .pads button {
+        font-size: 17px;
+      }
+      small,
+      .tag {
+        font-size: 10px;
+      }
+      main {
+        padding-top: 12px;
+      }
+      header {
+        padding-bottom: 9px;
+      }
+      canvas {
+        margin: 10px 0;
+      }
+      h1 {
+        margin-top: 12px;
+      }
+      .score {
+        font-size: 19px;
+      }
+    }
+    #day {
+      margin-top: 16px;
+      color: var(--a);
+      font: 600 13px/1.6 monospace;
+    }
+    #day button {
+      font-size: 12px;
+      padding: 4px 9px;
+      min-height: 30px;
+    }
+    #link {
+      display: block;
+      overflow-wrap: anywhere;
+      margin: 12px 0;
+    }
+    #share {
+      width: 100%;
+      margin-top: 10px;
+    }
+    @media (max-width: 380px) {
+      header label {
+        font-size: 0;
+      }
+      header b {
+        font-size: 13px;
+      }
+      select {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>◉ ABYSS RELAY</b
+      ><label
+        >Course
+        <select id="course" aria-label="Course"></select
+      ></label>
+    </header>
+    <section id="lobby">
+      <div class="row" id="day">
+        <span id="dayLabel"></span><button id="today" hidden>Play today</button>
+      </div>
+      <h1>Can you hear the gate?</h1>
+      <p>
+        Steer by ear against a submarine autopilot. Follow the higher tone. The
+        louder, lower one is a decoy.
+      </p>
+    </section>
+    <section id="stats" hidden>
+      <div id="dots"></div>
+      <div class="row">
+        <div class="score">You <em id="human">0</em></div>
+        <small id="round"></small>
+        <div class="score">Pilot <span id="bot">0</span></div>
+      </div>
+    </section>
+    <canvas
+      width="1200"
+      height="420"
+      aria-label="Underwater illustration. No steering clues appear here."
+    ></canvas>
+    <section id="setup">
+      <nav>
+        <button id="sprint" aria-pressed="true">12 sounds</button
+        ><button id="race" aria-pressed="false">Full race</button>
+      </nav>
+      <p id="mode"></p>
+      <div class="tag">Headphones · Start at low volume</div>
+      <div class="row" style="margin-top: 8px">
+        <button id="calL">◀ Left check</button
+        ><button id="calR">Right check ▶</button>
+      </div>
+      <button class="primary" id="start">Start challenge →</button>
+      <footer>
+        Both checks should play a high tone in just the named ear. Disable mono
+        audio if you hear it in both.
+      </footer>
+    </section>
+    <section id="play" hidden>
+      <div class="row">
+        <p id="prompt"></p>
+        <button id="exit">Quit</button>
+      </div>
+      <button id="listen">↻　Hear again</button>
+      <div class="row pads">
+        <button data-step="-1">← Left<small>left arrow</small></button
+        ><button data-step="0">• Hold<small>down arrow</small></button
+        ><button data-step="1">Right →<small>right arrow</small></button>
+      </div>
+    </section>
+    <div id="feedback" role="status"></div>
+    <div id="error" role="alert"></div>
+    <section id="end" hidden>
+      <h2 id="verdict"></h2>
+      <div id="export"></div>
+      <a id="link"></a
+      ><button id="copy" class="primary">Copy score & challenge</button>
+      <div class="row">
+        <button id="card">Save PNG</button><button id="retry">Retry</button
+        ><button id="another">Practice</button>
+      </div>
+      <button id="share" hidden>Share result</button>
+    </section>
+    <details>
+      <summary>How the duel works</summary>
+      <p>
+        A new course opens at midnight UTC. Share a result to challenge friends
+        on that same course, even after the reset. Each 120 ms cue mixes a 1 kHz
+        beacon and a 440 Hz decoy. The pilot knows the beacon frequency. It
+        measures that frequency in each ear, steering toward the stronger side
+        and holding when centered. The pilot never reads the gate position. You
+        can replay cues. There’s no timer.
+      </p>
+      <p>
+        The short challenge samples one turn per gate on the pilot’s path. Both
+        contestants get the same stereo samples and score for choosing the gate
+        direction. In a full race you steer independently across nine lanes. A
+        current nudges both subs after move two. Hit the exact gate lane on move
+        four to score. A missed gate leaves you where you are.
+      </p>
+      <p>
+        Original
+        <a href="https://github.com/archit15singh/noca-ears"
+          >Abyss Relay experiment</a
+        >
+        ·
+        <a
+          href="https://github.com/archit15singh/noca-ears/blob/main/relay/SOURCES.md"
+          >Public domain test recordings</a
+        >
+        by Denelson83 and Pracchia-78. No microphone or account required.
+      </p>
+    </details>
+  </main>
+  <script src="duel.js"></script>
+</html>

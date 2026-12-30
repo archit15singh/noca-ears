@@ -1,5 +1,15 @@
 # NOCA Ears
 
+**[Play the daily Abyss Relay challenge](https://archit15singh.github.io/noca-ears/)** · Use stereo headphones at low volume. Check each ear before starting.
+
+In **12 sounds**, listen for the higher tone and choose left, hold (center), or right. The pilot analyzes the same 120 ms stereo sample. In **Full race**, steer independently over four moves per gate. You and the pilot hear different mixes if you drift apart. Use the on-screen buttons or the left, down and right arrows.
+
+The course changes at midnight UTC using the device clock. Copy your result to share a dated link with the same mode or save a PNG scorecard. Scores stay in the browser. No sign-in, microphone or leaderboard. The pilot knows the frequency and uses a fixed signal processing rule. The benchmark below covers the original 12 practice courses.
+
+To run the static site locally, serve `docs` with `python3 -m http.server 8784 --bind 127.0.0.1 --directory docs`. With the Python prerequisites below installed, run `python check_duel.py http://127.0.0.1:8784/` from another terminal. The two recordings in `docs` are copies of the [credited test signals](relay/SOURCES.md).
+
+## Original experiment
+
 Can a browser agent steer with the screen hidden? **Abyss Relay** puts a submarine through 12 gates. The pilot hears two overlapping test signals. A 1 kHz beacon marks the next gate, a louder 440 Hz vent draws it off course, and a cross-current pushes it sideways.
 
 ![Silent Chromium replay showing a submarine steering toward the quieter green beacon](evidence/relay.gif)
